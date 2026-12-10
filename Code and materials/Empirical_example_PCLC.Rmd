@@ -1,0 +1,247 @@
+---
+title: "Empirical_example_PCLC"
+output: html_document
+date: "2026-12-10"
+---
+
+# Empirical example
+
+This script uses the PCL-C data available through **bgms** as response data 
+for the empirical example of the semantic prior.
+
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+```{r settings}
+prior_seed <- 1439        # the BDgraph prior
+fit_seed   <- 20261122    # the bgms fits
+
+# Prior network density  (0.5 was used in the study)
+prior_density <- 0.50
+
+fit_sizes      <- c(50, 100, 150, 200, 250, 300)   # sample sizes to fit
+draws_per_size <- 10                               # subsamples at each n
+
+# Ground truth inclusion criteria
+pvalue          <- 0.05       # p-value threshold for inclusion
+minimum_weight  <- 0.05       # partial correlation threshold (absolute values)
+
+# Scoring
+ci_level <- 0.95              # confidence intervals across draws
+```
+
+# 1. Data
+
+```{r data}
+library(bgms)
+
+wenchuan_env <- new.env()
+
+data("Wenchuan", 
+     package = "bgms", 
+     envir = wenchuan_env)
+
+wenchuan <- as.data.frame(get("Wenchuan", envir = wenchuan_env))
+wenchuan <- wenchuan[complete.cases(wenchuan), ]
+
+items <- paste0("Item", seq_len(ncol(wenchuan)))
+colnames(wenchuan) <- items
+n_observations <- nrow(wenchuan)
+
+cat(sprintf("%d complete rows x %d items\n", n_observations, length(items)))
+```
+
+# 2. Pseudo ground-truth
+
+Pseudo ground-truth parameters are not attached. 
+They can be found in the original study: (Isvoranu et al., 2022).
+
+To run this chunk, place a .csv file at `input/meta_network.csv` 
+formatted as follows:
+
+| column | |
+|---|---|
+| `v1`, `v2` | the two items, as `Item1` … `Item17` |
+| `edge` | the meta-analytic partial correlation |
+| `p` | its p-value |
+
+
+```{r ground-truth}
+meta_edges <- read.csv(file.path("input", "meta_network.csv"),
+                       stringsAsFactors = FALSE)
+
+empty <- matrix(NA_real_, length(items), length(items),
+                dimnames = list(items, items))
+target_present <- target_weight <- empty
+
+for (row in seq_len(nrow(meta_edges))) {
+  item_i <- meta_edges$v1[row]
+  item_j <- meta_edges$v2[row]
+
+  target_present[item_i, item_j] <- target_present[item_j, item_i] <-
+    as.numeric(meta_edges$p[row] < pvalue &&
+               abs(meta_edges$edge[row]) >= minimum_weight)
+
+  target_weight[item_i, item_j] <- target_weight[item_j, item_i] <-
+    meta_edges$edge[row]
+}
+
+target <- list(present = target_present, weight = target_weight)
+```
+
+# 3. Semantic prior
+
+The cosine similarity matrix is handed to BDgraph as the correlation matrix
+alongside an effective sample size.
+
+```{r prior}
+library(BDgraph)
+
+similarity <- as.matrix(read.csv(file.path("input", "similarity", "PCLC.csv"),
+                                 row.names = 1, check.names = FALSE))
+stopifnot(nrow(similarity) == length(items))
+dimnames(similarity) <- list(items, items)
+
+set.seed(prior_seed)
+prior_fit <- bdgraph(
+  data = similarity,
+  n = 400,             # Effective sample size for fitting of the prior network
+  g.prior = 0.5,       # Prior inclusion probability
+
+  iter = 100000,       # Results are largely the same with lower iter
+  burnin = 15000,
+  method = "ggm",
+  algorithm = "bdmcmc",
+  cores = 1            # pinned so a seeded run is reproducible
+  )
+
+# inclusion probabilities
+prior_inclusion <- as.matrix(plinks(prior_fit, round = 10))
+prior_inclusion[lower.tri(prior_inclusion)] <- 0
+prior_inclusion <- prior_inclusion + t(prior_inclusion)
+
+# partial correlations
+precision       <- as.matrix(prior_fit$K_hat)
+precision_scale <- sqrt(diag(precision))
+prior_weight    <- -precision / outer(precision_scale, precision_scale)
+prior_weight    <- (prior_weight + t(prior_weight)) / 2
+diag(prior_weight) <- NA
+
+dimnames(prior_inclusion) <- dimnames(prior_weight) <- list(items, items)
+```
+
+# 3.1 Prior network density
+
+```{r density-shift}
+upper_triangle <- upper.tri(prior_inclusion)
+clamp <- function(probability) pmin(pmax(probability, 1e-3), 1 - 1e-3)
+
+log_odds <- qlogis(clamp(prior_inclusion[upper_triangle]))
+gap      <- function(by) mean(clamp(plogis(log_odds + by))) - prior_density
+shift    <- uniroot(gap, c(-40, 40), tol = 1e-10)$root
+
+prior_probabilities <- prior_inclusion * 0
+prior_probabilities[upper_triangle] <- clamp(plogis(log_odds + shift))
+prior_probabilities <- prior_probabilities + t(prior_probabilities)
+dimnames(prior_probabilities) <- list(items, items)
+
+range(prior_probabilities[upper_triangle])
+```
+
+# 4. Network fits
+
+```{r fit}
+fit_network <- function(rows, probabilities) {
+  fit <- bgm(x = wenchuan[rows, ], variable_type = "continuous",
+             edge_prior = bernoulli_prior(probabilities),
+             iter = 30000,
+             warmup = 5000,
+             chains = 4,
+             display_progress = "per-chain",
+             seed = fit_seed)
+
+  list(probability = extract_posterior_inclusion_probabilities(fit),
+       weight      = extract_partial_correlations(fit))
+}
+```
+
+# 5. Results
+
+**BSS** the proportional reduction in MSE against a uniform prediction of 
+the target network density 
+
+**AUC** the probability that a randomly selected included edge gets ranked over 
+a randomly selected excluded edge.
+
+**r** the correlation between the estimated and the target edge weights
+
+**MAE** the mean absolute error between the estimated and the target edge weights
+
+```{r score}
+score <- function(probability, weight, target) {
+
+  upper_triangle <- upper.tri(target$present)
+  target_present <- target$present[upper_triangle]
+  target_weight  <- target$weight[upper_triangle]
+  fitted_probability <- probability[upper_triangle]
+  fitted_weight      <- weight[upper_triangle]
+
+  scorable <- !is.na(target_present) & is.finite(fitted_probability)
+  target_present     <- target_present[scorable]
+  fitted_probability <- fitted_probability[scorable]
+
+  density <- mean(target_present == 1)
+  brier   <- mean((fitted_probability - target_present)^2)
+
+  probability_rank <- rank(fitted_probability)
+  n_present <- sum(target_present == 1)
+  n_absent  <- sum(target_present == 0)
+
+  data.frame(
+    AUC = (sum(probability_rank[target_present == 1]) -
+             n_present * (n_present + 1) / 2) / (n_present * n_absent),
+    BSS = 1 - brier / (density * (1 - density)),
+    r   = cor(fitted_weight, target_weight, use = "complete.obs"),
+    MAE = mean(abs(fitted_weight - target_weight), na.rm = TRUE))
+}
+```
+
+```{r run}
+uniform_probabilities <- matrix(0.5, length(items), length(items),
+                                dimnames = list(items, items))
+
+set.seed(fit_seed)
+subsamples <- list()
+for (size in fit_sizes) for (draw in seq_len(draws_per_size))
+  subsamples[[paste(size, draw)]] <- sample.int(n_observations, size)
+
+results <- do.call(rbind, lapply(names(subsamples), function(key) {
+  rows          <- subsamples[[key]]
+  size_and_draw <- as.integer(strsplit(key, " ")[[1]])
+
+  do.call(rbind, lapply(c("uniform", "semantic"), function(condition) {
+    probabilities <- if (condition == "uniform") uniform_probabilities else
+                                                 prior_probabilities
+    fit <- fit_network(rows, probabilities)
+    cbind(prior = condition, size = size_and_draw[1], draw = size_and_draw[2],
+          score(fit$probability, fit$weight, target))
+  }))
+}))
+```
+
+```{r summary}
+mean_with_ci <- function(values) {
+  values <- values[is.finite(values)]
+  n <- length(values)
+  if (n < 2) return(sprintf("%.3f", if (n) values else NA_real_))
+
+  half_width <- qt(1 - (1 - ci_level) / 2, n - 1) * sd(values) / sqrt(n)
+  sprintf("%.3f [%.3f, %.3f]", mean(values),
+          mean(values) - half_width, mean(values) + half_width)
+}
+
+aggregate(results[c("AUC", "BSS", "r", "MAE")],
+          by = results[c("prior", "size")], FUN = mean_with_ci)
+```

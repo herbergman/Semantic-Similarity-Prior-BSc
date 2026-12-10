@@ -1,0 +1,69 @@
+"","I daydream and fantasize, with some regularity about things that might happen to me","I often have tender, concerned feelings for people less fortunate than me","I sometimes find it difficult to see things from the other guy's point of view","Sometimes I don't feel very sorry for other people when they are having problems","I really get involved with the feelings of the characters in a novel","In emergency situations, I feel apprehensive and ill-at-ease","I am usually objective when I watch a movie or play, and I don't often get completely 
+                   caught up in it","I try to look at everybody's side of a disagreement before I make a 
+                   decision","When I see someone being taken advantage of, I feel kind of protective 
+                   towards them","I sometimes feel helpless when I am in the middle of a very emotional 
+                   situation","I sometimes try to understand my friends better by imagining how things 
+                   look from their perspective","Becoming extremely involved in a good book or movie is 
+                   somewhat rare for me","When I see someone get hurt, I tend to remain calm","Other 
+                   people's misfortunes do not usually disturb me a great deal","If I'm sure I'm right 
+                   about something, I don't waste much time listening to other people's arguments","After 
+                   seeing a play or movie, I have felt as though I were one of the characters","Being in 
+                   a tense emotional situation scares me","When I see someone being treated unfairly, I 
+                   sometimes don't feel very much pity for them","I am usually pretty effective in dealing
+                   with emergencies","I am often quite touched by things that I see happen","I believe 
+                   that there are two sides to every question and try to look at them both","I would 
+                   describe myself as a pretty soft-hearted person","When I watch a good movie, I can very 
+                   easily put myself in the place of a leading character","I tend to lose control during 
+                   emergencies","When I'm upset at someone, I usually try to put myself in his shoes for 
+                   a while","When I am reading an interesting story or novel, I imagine how I would feel if
+                   the events in the story were happening to me","When I see someone who badly needs help 
+                   in an emergency, I go to pieces","Before criticizing somebody, I try to imagine how I 
+                   would feel if I were in their place"
+"I daydream and fantasize, with some regularity about things that might happen to me",1,0.56688,-0.571193,-0.491515,0.550237,0.529073,-0.561813,0.485349,0.502113,0.565893,0.654281,-0.5262,-0.488696,-0.567693,-0.45636,0.647911,0.516357,-0.477354,-0.512258,0.619972,0.569503,0.568163,0.610413,0.528254,0.58404,0.696996,0.471996,0.589033
+"I often have tender, concerned feelings for people less fortunate than me",0.56688,1,-0.640396,-0.709185,0.647577,0.605969,-0.473965,0.544724,0.736082,0.70147,0.632909,-0.47634,-0.593148,-0.706188,-0.455367,0.573655,0.586506,-0.676784,-0.530253,0.738982,0.537576,0.794419,0.548394,0.580373,0.664818,0.541707,0.667491,0.670229
+"I sometimes find it difficult to see things from the other guy's point of view",-0.571193,-0.640396,1,0.706909,-0.596787,-0.550744,0.605666,-0.737861,-0.598555,-0.659726,-0.84094,0.575975,0.564879,0.674344,0.593882,-0.612065,-0.562162,0.665877,0.502451,-0.630602,-0.724788,-0.603271,-0.573667,-0.600787,-0.762831,-0.589066,-0.572274,-0.711988
+"Sometimes I don't feel very sorry for other people when they are having problems",-0.491515,-0.709185,0.706909,1,-0.549756,-0.539693,0.571852,-0.522201,-0.61995,-0.668833,-0.624496,0.541539,0.63035,0.817373,0.557568,-0.493805,-0.523772,0.811014,0.522017,-0.623333,-0.525748,-0.587003,-0.447896,-0.561564,-0.64075,-0.503174,-0.585609,-0.630675
+"I really get involved with the feelings of the characters in a novel",0.550237,0.647577,-0.596787,-0.549756,1,0.527013,-0.547962,0.506446,0.547042,0.617221,0.619184,-0.579706,-0.476439,-0.540264,-0.42971,0.742678,0.52801,-0.507911,-0.441721,0.662774,0.506627,0.61847,0.696056,0.490994,0.616416,0.782557,0.533875,0.580233
+"In emergency situations, I feel apprehensive and ill-at-ease",0.529073,0.605969,-0.550744,-0.539693,0.527013,1,-0.483773,0.487616,0.557274,0.764326,0.519168,-0.439327,-0.617433,-0.578593,-0.428228,0.538457,0.882687,-0.524967,-0.637314,0.584065,0.479222,0.545824,0.456732,0.825267,0.578777,0.52279,0.725881,0.535454
+"I am usually objective when I watch a movie or play, and I don't often get completely 
+                   caught up in it",-0.561813,-0.473965,0.605666,0.571852,-0.547962,-0.483773,1,-0.51722,-0.460398,-0.532283,-0.556726,0.772508,0.569685,0.636638,0.501002,-0.666421,-0.483376,0.559177,0.51302,-0.613035,-0.52622,-0.516679,-0.661461,-0.508561,-0.529882,-0.571011,-0.450494,-0.501283
+"I try to look at everybody's side of a disagreement before I make a 
+                   decision",0.485349,0.544724,-0.737861,-0.522201,0.506446,0.487616,-0.51722,1,0.524286,0.526227,0.700723,-0.447433,-0.512972,-0.555196,-0.608108,0.514702,0.503661,-0.51933,-0.473728,0.509739,0.794547,0.557703,0.470399,0.509518,0.69363,0.478353,0.48303,0.696381
+"When I see someone being taken advantage of, I feel kind of protective 
+                   towards them",0.502113,0.736082,-0.598555,-0.61995,0.547042,0.557274,-0.460398,0.524286,1,0.648102,0.611034,-0.414189,-0.649818,-0.602868,-0.481522,0.529403,0.539658,-0.696168,-0.500157,0.633408,0.510534,0.641614,0.514458,0.535944,0.657929,0.505987,0.653535,0.656996
+"I sometimes feel helpless when I am in the middle of a very emotional 
+                   situation",0.565893,0.70147,-0.659726,-0.668833,0.617221,0.764326,-0.532283,0.526227,0.648102,1,0.592731,-0.476813,-0.610315,-0.618732,-0.477955,0.591734,0.756178,-0.603616,-0.617364,0.66709,0.531237,0.638929,0.544111,0.819827,0.661494,0.5869,0.779032,0.599125
+"I sometimes try to understand my friends better by imagining how things 
+                   look from their perspective",0.654281,0.632909,-0.84094,-0.624496,0.619184,0.519168,-0.556726,0.700723,0.611034,0.592731,1,-0.49835,-0.540834,-0.610909,-0.521453,0.667137,0.520461,-0.582844,-0.466081,0.614645,0.694103,0.59184,0.633223,0.515239,0.770323,0.673953,0.515737,0.765615
+"Becoming extremely involved in a good book or movie is 
+                   somewhat rare for me",-0.5262,-0.47634,0.575975,0.541539,-0.579706,-0.439327,0.772508,-0.447433,-0.414189,-0.476813,-0.49835,1,0.501694,0.614402,0.466366,-0.583781,-0.448964,0.518862,0.48973,-0.575788,-0.465348,-0.514579,-0.578607,-0.450668,-0.456327,-0.554964,-0.428931,-0.399603
+"When I see someone get hurt, I tend to remain calm",-0.488696,-0.593148,0.564879,0.63035,-0.476439,-0.617433,0.569685,-0.512972,-0.649818,-0.610315,-0.540834,0.501694,1,0.75206,0.491868,-0.496712,-0.592474,0.66645,0.602663,-0.626406,-0.477879,-0.596138,-0.467155,-0.618199,-0.595867,-0.458509,-0.655047,-0.5526
+"Other 
+                   people's misfortunes do not usually disturb me a great deal",-0.567693,-0.706188,0.674344,0.817373,-0.540264,-0.578593,0.636638,-0.555196,-0.602868,-0.618732,-0.610909,0.614402,0.75206,1,0.56334,-0.524361,-0.563608,0.739202,0.622171,-0.679776,-0.545488,-0.628893,-0.496921,-0.611875,-0.617446,-0.521366,-0.60252,-0.596375
+"If I'm sure I'm right 
+                   about something, I don't waste much time listening to other people's arguments",-0.45636,-0.455367,0.593882,0.557568,-0.42971,-0.428228,0.501002,-0.608108,-0.481522,-0.477955,-0.521453,0.466366,0.491868,0.56334,1,-0.421065,-0.439683,0.524287,0.486696,-0.463964,-0.559151,-0.481055,-0.425254,-0.44954,-0.528162,-0.434815,-0.420606,-0.538014
+"After 
+                   seeing a play or movie, I have felt as though I were one of the characters",0.647911,0.573655,-0.612065,-0.493805,0.742678,0.538457,-0.666421,0.514702,0.529403,0.591734,0.667137,-0.583781,-0.496712,-0.524361,-0.421065,1,0.524217,-0.487892,-0.444376,0.658303,0.511825,0.57314,0.831354,0.500191,0.636424,0.757304,0.509687,0.61664
+"Being in 
+                   a tense emotional situation scares me",0.516357,0.586506,-0.562162,-0.523772,0.52801,0.882687,-0.483376,0.503661,0.539658,0.756178,0.520461,-0.448964,-0.592474,-0.563608,-0.439683,0.524217,1,-0.509686,-0.556096,0.569564,0.482001,0.545887,0.454414,0.751483,0.592839,0.51493,0.663294,0.541639
+"When I see someone being treated unfairly, I 
+                   sometimes don't feel very much pity for them",-0.477354,-0.676784,0.665877,0.811014,-0.507911,-0.524967,0.559177,-0.51933,-0.696168,-0.603616,-0.582844,0.518862,0.66645,0.739202,0.524287,-0.487892,-0.509686,1,0.467584,-0.640115,-0.517685,-0.583898,-0.442782,-0.500218,-0.629442,-0.470425,-0.574554,-0.624564
+"I am usually pretty effective in dealing
+                   with emergencies",-0.512258,-0.530253,0.502451,0.522017,-0.441721,-0.637314,0.51302,-0.473728,-0.500157,-0.617364,-0.466081,0.48973,0.602663,0.622171,0.486696,-0.444376,-0.556096,0.467584,1,-0.576491,-0.499005,-0.546166,-0.477824,-0.723807,-0.522889,-0.44297,-0.618129,-0.462734
+"I am often quite touched by things that I see happen",0.619972,0.738982,-0.630602,-0.623333,0.662774,0.584065,-0.613035,0.509739,0.633408,0.66709,0.614645,-0.575788,-0.626406,-0.679776,-0.463964,0.658303,0.569564,-0.640115,-0.576491,1,0.573035,0.695768,0.614589,0.56612,0.604829,0.602946,0.605945,0.559632
+"I believe 
+                   that there are two sides to every question and try to look at them both",0.569503,0.537576,-0.724788,-0.525748,0.506627,0.479222,-0.52622,0.794547,0.510534,0.531237,0.694103,-0.465348,-0.477879,-0.545488,-0.559151,0.511825,0.482001,-0.517685,-0.499005,0.573035,1,0.545507,0.480886,0.479901,0.640608,0.502855,0.464462,0.628588
+"I would 
+                   describe myself as a pretty soft-hearted person",0.568163,0.794419,-0.603271,-0.587003,0.61847,0.545824,-0.516679,0.557703,0.641614,0.638929,0.59184,-0.514579,-0.596138,-0.628893,-0.481055,0.57314,0.545887,-0.583898,-0.546166,0.695768,0.545507,1,0.562172,0.558024,0.630771,0.506386,0.612077,0.628201
+"When I watch a good movie, I can very 
+                   easily put myself in the place of a leading character",0.610413,0.548394,-0.573667,-0.447896,0.696056,0.456732,-0.661461,0.470399,0.514458,0.544111,0.633223,-0.578607,-0.467155,-0.496921,-0.425254,0.831354,0.454414,-0.442782,-0.477824,0.614589,0.480886,0.562172,1,0.458807,0.623303,0.711152,0.494039,0.587518
+"I tend to lose control during 
+                   emergencies",0.528254,0.580373,-0.600787,-0.561564,0.490994,0.825267,-0.508561,0.509518,0.535944,0.819827,0.515239,-0.450668,-0.618199,-0.611875,-0.44954,0.500191,0.751483,-0.500218,-0.723807,0.56612,0.479901,0.558024,0.458807,1,0.589266,0.485343,0.783238,0.51943
+"When I'm upset at someone, I usually try to put myself in his shoes for 
+                   a while",0.58404,0.664818,-0.762831,-0.64075,0.616416,0.578777,-0.529882,0.69363,0.657929,0.661494,0.770323,-0.456327,-0.595867,-0.617446,-0.528162,0.636424,0.592839,-0.629442,-0.522889,0.604829,0.640608,0.630771,0.623303,0.589266,1,0.644671,0.59731,0.828939
+"When I am reading an interesting story or novel, I imagine how I would feel if
+                   the events in the story were happening to me",0.696996,0.541707,-0.589066,-0.503174,0.782557,0.52279,-0.571011,0.478353,0.505987,0.5869,0.673953,-0.554964,-0.458509,-0.521366,-0.434815,0.757304,0.51493,-0.470425,-0.44297,0.602946,0.502855,0.506386,0.711152,0.485343,0.644671,1,0.480979,0.651458
+"When I see someone who badly needs help 
+                   in an emergency, I go to pieces",0.471996,0.667491,-0.572274,-0.585609,0.533875,0.725881,-0.450494,0.48303,0.653535,0.779032,0.515737,-0.428931,-0.655047,-0.60252,-0.420606,0.509687,0.663294,-0.574554,-0.618129,0.605945,0.464462,0.612077,0.494039,0.783238,0.59731,0.480979,1,0.55337
+"Before criticizing somebody, I try to imagine how I 
+                   would feel if I were in their place",0.589033,0.670229,-0.711988,-0.630675,0.580233,0.535454,-0.501283,0.696381,0.656996,0.599125,0.765615,-0.399603,-0.5526,-0.596375,-0.538014,0.61664,0.541639,-0.624564,-0.462734,0.559632,0.628588,0.628201,0.587518,0.51943,0.828939,0.651458,0.55337,1
