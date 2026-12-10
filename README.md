@@ -1,4 +1,4 @@
-# Semantic Similarity Priors for Bayesian Graphical Models
+# Bachelor Thesis Repository: "Semantic Similarity Priors for Bayesian Graphical Models"
 
 In this bachelor's thesis (Psychology), I explored whether semantic similarity matrices derived from psychological questionnaire items can be used to derive prior inclusion probabilities and edge weights for Bayesian (Gaussian) graphical models using those questionnaires.
 
